@@ -1,5 +1,5 @@
 // dsh-token-caveman
-// The bundle value is its one bundled skill. No runtime behavior; exists so the
-// bundle registers as a profile layer via its cordis.patch.
+// This empty runtime plugin keeps bundle identity. The cordis patch registers
+// the package's bundled skill through a dedicated skill-filesystem provider.
 export const name = 'token-caveman'
 export function apply(ctx, config = {}) {}

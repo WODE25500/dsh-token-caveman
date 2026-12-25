@@ -1,7 +1,13 @@
 # dsh-token-caveman bundle patch layer.
-# One bundled skill (skills/caveman/SKILL.md); the skill-filesystem provider
-# collects a bundle's skills/ dir into the bundled skill root at install time.
-# No runtime tools are injected.
+# The package keeps its empty runtime plugin for bundle identity. DSH does not
+# discover package-local skills automatically, so register a dedicated
+# filesystem provider whose default root is the installed package's skills dir.
 - insert:
     - id: token-caveman
       name: 'dsh-token-caveman'
+    - id: token-caveman-skill-filesystem
+      name: '@deepseek-ai/dsh-skill-filesystem'
+      config:
+        providerName: token-caveman-plugin
+        includeDefaultRoots: true
+        bundledSkillDir: !!js process.getBuiltinModule('node:path').join(process.getBuiltinModule('node:path').dirname(process.getBuiltinModule('node:module').createRequire(baseUrl).resolve('dsh-token-caveman/package.json')), 'skills')
