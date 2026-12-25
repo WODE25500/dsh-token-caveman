@@ -1,6 +1,6 @@
 {
   "name": "dsh-token-caveman",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Terse prose — fewer tokens on the way out. Style, never substance. — dsh skill (dsh-token-caveman).",
   "type": "module",
   "main": "src/index.js",
@@ -8,7 +8,8 @@
   "scripts": {
     "check:skills": "node scripts/check-skills.mjs",
     "check:package": "node scripts/check-package.mjs",
-    "test": "node scripts/check-skills.mjs && node scripts/check-package.mjs"
+    "check:bundle": "node scripts/check-bundle.mjs",
+    "test": "node scripts/check-skills.mjs && node scripts/check-package.mjs && node scripts/check-bundle.mjs"
   },
   "keywords": ["dsh","deepseek-harness","cordis","plugin","skill","token","token-saving","caveman"],
   "license": "MIT",
