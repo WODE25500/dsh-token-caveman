@@ -1,26 +1,57 @@
 # dsh-token-caveman
 
-**Terse prose — fewer tokens on the way out. Style, never substance.** — a DeepSeek Harness (dsh) skill, layer caveman of a four-layer token-saving family.
+[![CI](https://github.com/WODE25500/dsh-token-caveman/actions/workflows/ci.yml/badge.svg)](https://github.com/WODE25500/dsh-token-caveman/actions/workflows/ci.yml)
 
-Compress the agent own output so every reply costs fewer tokens. A style discipline that cuts throat-clearing and padding without ever dropping the content the task needs.
+**dsh-token-caveman** is a DeepSeek Harness (DSH) skill that makes agent replies shorter without dropping required information.
 
-> Family: [dsh-token-skills](https://github.com/WODE25500/dsh-token-skills) groups all four layers — handoff, rtk, headroom, caveman.
+It enforces answer-first, direct prose so recurring throat-clearing and repetition do not consume output tokens. It changes style, not substance.
+
+Part of [dsh-token-skills](https://github.com/WODE25500/dsh-token-skills), alongside handoff, rtk, and headroom.
 
 ## Install
 
-DSH Desktop manages its own profile. Use **Plugins → Add plugin** there and point it at this directory; that installs the bundle and registers it in the profile the desktop app actually runs.
+This package is not published to npm. Install the fixed `v0.1.1` release from GitHub.
 
-Command line, with `dsh` on your PATH — `--profile` is required, and the profile name has to be the one you run:
+### DSH Desktop
 
-    dsh plugin --profile desktop add dsh-token-caveman
+1. Open **Plugins → Add plugin**.
+2. Add this repository or a local checkout instead of the unpublished npm name.
+3. Make sure `dsh-token-caveman` is enabled in the Desktop profile.
+4. Start a new session.
 
-`dsh plugin` only forwards its arguments to pnpm inside that profile directory. The package gets installed, but the bundle still has to be enabled in the profile. Note that `--profile web` is a different profile: installing there does not make the skill show up in DSH Desktop.
+### Command line
 
-After installing, start a new session so the skill catalog picks it up. Then tell the agent to use the skill, or just mention: `dsh-token-caveman`.
+Requires DSH and `pnpm` on `PATH`. Use the profile you actually run:
+
+```powershell
+dsh plugin --profile desktop add https://codeload.github.com/WODE25500/dsh-token-caveman/tar.gz/refs/tags/v0.1.1
+```
+
+`desktop` and `web` are separate profiles. Installing into one does not enable the skill in the other.
+
+After installing, start a new session and invoke `dsh-token-caveman`.
+
+### Verify the install
+
+```powershell
+dsh --profile desktop --dump-config | Select-String "token-caveman|skill-filesystem"
+```
+
+The composed configuration should contain:
+
+- `token-caveman-skill-filesystem`
+- `providerName: token-caveman-plugin`
+- a `bundledSkillDir` entry
+
+## Troubleshooting
+
+**`Unexpected token` during installation:** use `v0.1.1` or newer. Older archives contained a UTF-8 BOM in `package.json`.
+
+**Install succeeds but the skill is absent:** confirm the plugin is enabled in the profile you run, then start a new session. DSH does not scan package-local `skills/` directories unless the bundle registers a skill provider.
 
 ## Upstream
 
-Based on / referencing [https://www.npmjs.com/package/skill-caveman](https://www.npmjs.com/package/skill-caveman). This repo is the DSH adaptation — a thin skill, not a re-implementation of the engine.
+Inspired by [skill-caveman](https://www.npmjs.com/package/skill-caveman). This repository is the DSH adaptation.
 
 ## License
 
